@@ -1,0 +1,1476 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuel Shola | Full Stack Developer</title>
+    <meta name="description" content="Innovative Software Engineer with four years of experience designing scalable backend systems.">
+    <meta property="og:title" content="Samuel Shola | Full Stack Developer">
+    <meta property="og:description" content="Web developer & digital strategist in Abuja building fast, modern websites, web apps and SEO strategies that grow businesses.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://avatars.githubusercontent.com/u/72745600?v=4&s=600">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 5%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--gray);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 5% 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236366f1' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.1rem, 5.5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .availability .dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.75rem;
+        }
+
+        .hero-social a {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            box-shadow: var(--shadow);
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+
+        .hero-social a:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 54px;
+            height: 54px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image img {
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+        }
+
+        .skill-groups {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+            gap: 2rem;
+        }
+
+        .skill-group {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .skill-group h3 {
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .chip {
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            background: var(--light);
+            border: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .chip:hover {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* Experience Section */
+        .experience {
+            background: white;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+            bottom: 0.25rem;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.5rem;
+            top: 0.3rem;
+            width: 14px;
+            height: 14px;
+            transform: translateX(calc(-50% + 1px));
+            background: var(--gradient);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+            padding: 0.25rem 0.9rem;
+            border-radius: 50px;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--gray);
+        }
+
+        /* Services Section */
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--gray);
+        }
+
+        /* Projects Section */
+        .projects {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .project-link {
+            color: var(--primary);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-link:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .contact-form {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 0 5% 2rem;
+        }
+
+        .footer::before {
+            content: "";
+            display: block;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .footer-cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 3.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-cta h3 {
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-cta p {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+            gap: 3rem;
+            padding: 3.5rem 0;
+        }
+
+        .footer-brand .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand > p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+            max-width: 320px;
+        }
+
+        .footer-section h4 {
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #a5b4fc;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.75);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a i {
+            font-size: 0.65rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.05rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+        }
+
+        .footer-contact-row {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.1rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .fc-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a5b4fc;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .footer-contact-row a {
+            transition: var(--transition);
+            word-break: break-word;
+        }
+
+        .footer-contact-row a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.75);
+            transition: var(--transition);
+        }
+
+        .back-to-top:hover {
+            color: white;
+        }
+
+        .back-to-top i {
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+                position: relative;
+                z-index: 2;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                padding: 0 5%;
+                box-shadow: var(--shadow);
+                transition: max-height 0.4s ease, padding 0.4s ease;
+            }
+
+            .nav-links.active {
+                max-height: 65vh;
+                padding: 1rem 5% 1.5rem;
+                overflow-y: auto;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links .nav-link {
+                display: block;
+                padding: 0.9rem 0;
+                border-bottom: 1px solid #f1f5f9;
+            }
+
+            .nav-links li:last-child .nav-link {
+                border-bottom: none;
+            }
+
+            .hero-content,
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-buttons,
+            .hero-social {
+                justify-content: center;
+            }
+
+            .footer-cta {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 4rem 5%;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-dot {
+                left: -2rem;
+            }
+
+            .whatsapp-float {
+                width: 48px;
+                height: 48px;
+                bottom: 20px;
+                left: 20px;
+                font-size: 1.5rem;
+            }
+
+            .scroll-to-top {
+                width: 44px;
+                height: 44px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero-text p {
+                font-size: 1.05rem;
+            }
+
+            .hero-image img {
+                max-width: 85%;
+            }
+
+            .chip {
+                font-size: 0.82rem;
+                padding: 0.4rem 0.85rem;
+            }
+
+            .availability {
+                font-size: 0.8rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .section-title p {
+                font-size: 0.95rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: var(--shadow);
+        }
+
+        .scroll-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Notification styles */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: var(--transition);
+            z-index: 1001;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: #10b981;
+        }
+
+        .notification.error {
+            background: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#home" class="logo">Samuel Shola</a>
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="availability"><span class="dot"></span> Available for freelance projects</div>
+                <h1>I'm <span>Samuel Shola</span></h1>
+                <p>A Freelance Web Developer based in Abuja, creating innovative digital solutions that transform ideas into reality.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Hire Me</a>
+                    <a href="#projects" class="btn btn-secondary">View Projects</a>
+                </div>
+                <div class="hero-social">
+                    <a href="https://github.com/deacon-sholy" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/shola-samuel/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="images/bg_11.png" alt="Samuel Shola">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-title">
+            <h2>About Me</h2>
+            <p>Get to know me better</p>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="images/bg_11.png" alt="About Samuel Shola">
+            </div>
+            <div class="about-text">
+                <h3>Innovative Software Engineer</h3>
+                <p>With four years of experience designing scalable backend systems, I bring expertise across the entire software development lifecycle. I excel at learning and mastering new technologies quickly while thriving in both team and self-directed environments.</p>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <strong>Name:</strong> Samuel Shola
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Location:</strong> Abuja, Nigeria
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email:</strong> sholy.sam007@gmail.com
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone:</strong> +234 703 493 7176
+                        </div>
+                    </div>
+                </div>
+                <a href="images/samuelshola-mainCV.pdf" download class="btn btn-primary">Download CV</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="section-title">
+            <h2>Experience</h2>
+            <p>Where I've worked</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item" data-animate>
+                <span class="timeline-dot"></span>
+                <div class="timeline-content">
+                    <span class="timeline-date">2022 — Present</span>
+                    <h3>Founder &amp; Lead Developer — SSB ICT Solutions</h3>
+                    <p>Running a web development and digital agency in Abuja, delivering corporate websites, e-commerce platforms, SEO and IT training for businesses across Nigeria — including Windek Group, BloomHobbs Advisory and Elan Pro Consulting.</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-animate>
+                <span class="timeline-dot"></span>
+                <div class="timeline-content">
+                    <span class="timeline-date">2021 — Present</span>
+                    <h3>Freelance Web Developer</h3>
+                    <p>Designing and building responsive websites and web applications for clients from concept to deployment — from school portals and news platforms to live-score apps — using PHP/Laravel, JavaScript/TypeScript and WordPress.</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-animate>
+                <span class="timeline-dot"></span>
+                <div class="timeline-content">
+                    <span class="timeline-date">2022 — Present</span>
+                    <h3>SEO &amp; Digital Marketing Consultant</h3>
+                    <p>Helping businesses improve their online visibility through search engine optimization, social media management and data-driven marketing campaigns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>My Services</h2>
+            <p>What I can do for you</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-animate>
+                <div class="service-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3>Web Design</h3>
+                <p>Creating beautiful, user-friendly interfaces that engage visitors and drive conversions.</p>
+            </div>
+            <div class="service-card" data-animate>
+                <div class="service-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Web Development</h3>
+                <p>Building robust, scalable web applications using modern technologies and best practices.</p>
+            </div>
+            <div class="service-card" data-animate>
+                <div class="service-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>App Development</h3>
+                <p>Developing cross-platform mobile applications that deliver exceptional user experiences.</p>
+            </div>
+            <div class="service-card" data-animate>
+                <div class="service-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Digital Marketing/SEO</h3>
+                <p>Optimizing your online presence to increase visibility and attract more customers.</p>
+            </div>
+            <div class="service-card" data-animate>
+                <div class="service-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Software Development</h3>
+                <p>Creating custom software solutions tailored to your specific business needs.</p>
+            </div>
+            <div class="service-card" data-animate>
+                <div class="service-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h3>Product Management</h3>
+                <p>Managing product lifecycle from conception to launch, ensuring quality and success.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="section-title">
+            <h2>My Skills</h2>
+            <p>Technologies I work with</p>
+        </div>
+        <div class="skill-groups">
+            <div class="skill-group" data-animate>
+                <h3><i class="fas fa-code"></i> Development</h3>
+                <div class="chips">
+                    <span class="chip">HTML5</span>
+                    <span class="chip">CSS3</span>
+                    <span class="chip">JavaScript</span>
+                    <span class="chip">TypeScript</span>
+                    <span class="chip">PHP</span>
+                    <span class="chip">Laravel</span>
+                    <span class="chip">Git &amp; GitHub</span>
+                    <span class="chip">Responsive Design</span>
+                </div>
+            </div>
+            <div class="skill-group" data-animate>
+                <h3><i class="fab fa-wordpress"></i> CMS &amp; Platforms</h3>
+                <div class="chips">
+                    <span class="chip">WordPress</span>
+                    <span class="chip">Web Hosting &amp; Deployment</span>
+                    <span class="chip">Vercel</span>
+                    <span class="chip">GitHub Pages</span>
+                </div>
+            </div>
+            <div class="skill-group" data-animate>
+                <h3><i class="fas fa-chart-line"></i> Growth &amp; Marketing</h3>
+                <div class="chips">
+                    <span class="chip">SEO</span>
+                    <span class="chip">Digital Marketing</span>
+                    <span class="chip">Social Media Management</span>
+                    <span class="chip">Prompt Engineering</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="section-title">
+            <h2>My Projects</h2>
+            <p>Recent work I've done</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card" data-animate>
+                <div class="project-image">
+                    <img src="https://opengraph.githubassets.com/1/deacon-sholy/windekGroup" alt="Windek Group corporate website" loading="lazy">
+                </div>
+                <div class="project-content">
+                    <h3>Windek Group</h3>
+                    <p>Corporate website for the Windek Group of companies — fast, responsive, and deployed live on Vercel.</p>
+                    <a href="https://windek-group.vercel.app" target="_blank" rel="noopener" class="project-link">View Live <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="project-card" data-animate>
+                <div class="project-image">
+                    <img src="https://opengraph.githubassets.com/1/deacon-sholy/holdriseX" alt="HoldriseX web platform" loading="lazy">
+                </div>
+                <div class="project-content">
+                    <h3>HoldriseX</h3>
+                    <p>A modern web platform built with clean semantic markup and custom styling.</p>
+                    <a href="https://github.com/deacon-sholy/holdriseX" target="_blank" rel="noopener" class="project-link">View Code <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="project-card" data-animate>
+                <div class="project-image">
+                    <img src="https://opengraph.githubassets.com/1/deacon-sholy/ssbicttraining" alt="SSB ICT Training platform" loading="lazy">
+                </div>
+                <div class="project-content">
+                    <h3>SSB ICT Training</h3>
+                    <p>E-learning platform for SSB ICT Solutions' tech training programs.</p>
+                    <a href="https://deacon-sholy.github.io/ssbicttraining/" target="_blank" rel="noopener" class="project-link">View Live <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="project-card" data-animate>
+                <div class="project-image">
+                    <img src="https://opengraph.githubassets.com/1/deacon-sholy/elanproconsulting" alt="Elan Pro Consulting website" loading="lazy">
+                </div>
+                <div class="project-content">
+                    <h3>Elan Pro Consulting</h3>
+                    <p>Professional consulting firm website built with TypeScript and modern tooling.</p>
+                    <a href="https://deacon-sholy.github.io/elanproconsulting/" target="_blank" rel="noopener" class="project-link">View Live <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="project-card" data-animate>
+                <div class="project-image">
+                    <img src="https://opengraph.githubassets.com/1/deacon-sholy/bloomhobbs-website" alt="BloomHobbs Advisory website" loading="lazy">
+                </div>
+                <div class="project-content">
+                    <h3>BloomHobbs Advisory</h3>
+                    <p>Advisory firm website with responsive design and Calendly booking integration.</p>
+                    <a href="https://deacon-sholy.github.io/bloomhobbs-website/" target="_blank" rel="noopener" class="project-link">View Live <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="project-card" data-animate>
+                <div class="project-image">
+                    <img src="https://opengraph.githubassets.com/1/deacon-sholy/sholyLiveScore" alt="SholyLiveScore app" loading="lazy">
+                </div>
+                <div class="project-content">
+                    <h3>SholyLiveScore</h3>
+                    <p>Real-time sports live-score web app built with TypeScript.</p>
+                    <a href="https://github.com/deacon-sholy/sholyLiveScore" target="_blank" rel="noopener" class="project-link">View Code <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Contact Me</h2>
+            <p>Get in touch with me</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-item" data-animate>
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h3>Address</h3>
+                        <p>No. 126 Lugbe, Abuja, Nigeria</p>
+                    </div>
+                </div>
+                <div class="contact-item" data-animate>
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h3>Phone</h3>
+                        <p><a href="tel:+2347034937176">+234 703 493 7176</a></p>
+                    </div>
+                </div>
+                <div class="contact-item" data-animate>
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h3>Email</h3>
+                        <p><a href="mailto:sholy.sam007@gmail.com">sholy.sam007@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="contact-item" data-animate>
+                    <div class="contact-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div>
+                        <h3>Website</h3>
+                        <p><a href="https://ssbsolutions.com.ng" target="_blank">ssbsolutions.com.ng</a></p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" data-animate>
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Subject" required>
+                </div>
+                <div class="form-group">
+                    <textarea class="form-control" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-cta">
+            <div>
+                <h3>Have a project in mind?</h3>
+                <p>Let's turn your idea into something people love to use.</p>
+            </div>
+            <a href="#contact" class="btn btn-primary">Let's Work Together</a>
+        </div>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#home" class="logo">Samuel Shola</a>
+                <p>Full-stack developer and digital strategist in Abuja, building fast, modern web experiences that help businesses grow.</p>
+                <div class="social-links">
+                    <a href="https://github.com/deacon-sholy" target="_blank" rel="noopener" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/shola-samuel/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/2347034937176" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i>Home</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i>About</a></li>
+                    <li><a href="#experience"><i class="fas fa-chevron-right"></i>Experience</a></li>
+                    <li><a href="#projects"><i class="fas fa-chevron-right"></i>Projects</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i>Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i>Web Design</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i>Web Development</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i>App Development</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i>Software Development</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i>Digital Marketing / SEO</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Get in Touch</h4>
+                <div class="footer-contact-row">
+                    <span class="fc-icon"><i class="fas fa-map-marker-alt"></i></span>
+                    <span>No. 126 Lugbe, Abuja, Nigeria</span>
+                </div>
+                <div class="footer-contact-row">
+                    <span class="fc-icon"><i class="fas fa-phone"></i></span>
+                    <a href="tel:+2347034937176">+234 703 493 7176</a>
+                </div>
+                <div class="footer-contact-row">
+                    <span class="fc-icon"><i class="fas fa-envelope"></i></span>
+                    <a href="mailto:sholy.sam007@gmail.com">sholy.sam007@gmail.com</a>
+                </div>
+                <div class="footer-contact-row">
+                    <span class="fc-icon"><i class="fas fa-globe"></i></span>
+                    <a href="https://ssbsolutions.com.ng" target="_blank" rel="noopener">ssbsolutions.com.ng</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Samuel Shola &middot; SSB ICT Solutions. All rights reserved.</p>
+            <a href="#home" class="back-to-top">Back to top <i class="fas fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat Button -->
+    <a href="https://wa.me/2347034937176?text=Hi%20Samuel%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/modern-script.js"></script>
+    <script>
+        // Update copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
